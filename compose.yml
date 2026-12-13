@@ -1,0 +1,9 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      # 初回起動時にテーブル定義とデータを読み込む（ファイル名の順に実行される）
+      - ./init:/docker-entrypoint-initdb.d:ro
+      - ./queries:/queries:ro
